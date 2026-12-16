@@ -17,6 +17,10 @@ import { Activity, AlertCircle, CheckCircle2, Clock3, LogOut } from 'lucide-reac
 
 const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
 const API = `${API_BASE_URL}/api`;
+const apiFetch = (url, options = {}) => fetch(url, {
+  ...options,
+  headers: { 'ngrok-skip-browser-warning': 'true', ...(options.headers || {}) },
+});
 
 function Login({ onLogin }) {
   const [username, setUsername] = useState('');
@@ -25,17 +29,17 @@ function Login({ onLogin }) {
   const [demoRole, setDemoRole] = useState('nurse_reviewer');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  useEffect(()=>{fetch(`${API}/auth/demo-users`).then(r=>r.json()).then(data=>setDemoUsers(data.enabled?data.users:[])).catch(()=>setDemoUsers([]));},[]);
+  useEffect(()=>{apiFetch(`${API}/auth/demo-users`).then(r=>r.json()).then(data=>setDemoUsers(data.enabled?data.users:[])).catch(()=>setDemoUsers([]));},[]);
   async function submit(event) {
     event.preventDefault(); setBusy(true); setError('');
     try {
-      const response = await fetch(`${API}/auth/token`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ username, password }) });
+      const response = await apiFetch(`${API}/auth/token`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ username, password }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.detail || 'Sign in failed');
       onLogin(data.access_token);
     } catch (err) { setError(err.message); } finally { setBusy(false); }
   }
-  async function demoSignIn(role=demoRole){setBusy(true);setError('');try{const response=await fetch(`${API}/auth/demo-token`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role})});const data=await response.json();if(!response.ok)throw new Error(data.detail||'Demo sign in failed');onLogin(data.access_token);}catch(err){setError(err.message);}finally{setBusy(false);}}
+  async function demoSignIn(role=demoRole){setBusy(true);setError('');try{const response=await apiFetch(`${API}/auth/demo-token`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role})});const data=await response.json();if(!response.ok)throw new Error(data.detail||'Demo sign in failed');onLogin(data.access_token);}catch(err){setError(err.message);}finally{setBusy(false);}}
   return <main className="login-wrap"><form className="login-card" onSubmit={submit}><div className="brand"><div className="logo"><Activity/></div><div><b>CareFlow</b><small>PRIOR AUTHORIZATION</small></div></div><h1>Sign in</h1><p>Use the account provided by your administrator.</p>{error && <div className="error">{error}</div>}<label>Username<input autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required/></label><label>Password<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button disabled={busy}>{busy?'Signing in…':'Sign in'}</button>{demoUsers.length>0&&<div className="demo-login"><small>DEMO MODE · synthetic records only</small><label>Choose a demo role<select value={demoRole} onChange={e=>setDemoRole(e.target.value)}>{demoUsers.map(item=><option key={item.role} value={item.role}>{item.label}</option>)}</select></label><button type="button" className="demo-button" disabled={busy} onClick={()=>demoSignIn()}>Continue as demo user</button>{demoUsers.some(item=>item.role==='administrator')&&<button type="button" className="demo-button admin-quick-login" disabled={busy} onClick={()=>demoSignIn('administrator')}>{busy?'Signing in…':'Quick login as Administrator'}</button>}</div>}</form></main>;
 }
 
@@ -52,7 +56,7 @@ export default function App() {
   const [closingComment,setClosingComment]=useState('');
   const headers = useCallback((extra={}) => ({ ...extra, Authorization: `Bearer ${token}` }), [token]);
   const request = useCallback(async (url, options={}) => {
-    const response = await fetch(`${API}${url}`, { ...options, headers: headers(options.headers || {}) });
+    const response = await apiFetch(`${API}${url}`, { ...options, headers: headers(options.headers || {}) });
     const data = await response.json().catch(()=>({}));
     if (response.status === 401) { setToken(''); setUser(null); throw new Error('Session expired. Please sign in again.'); }
     if (!response.ok) throw new Error(data.detail || 'Request failed');
