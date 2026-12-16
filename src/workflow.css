@@ -1,0 +1,7 @@
+.supplemental-form{display:grid;gap:9px;border-top:1px solid #e8edf2;padding-top:13px;margin-top:13px}
+.supplemental-form h3{font:700 12px Manrope;margin:0}
+.supplemental-form label{display:grid;gap:5px;color:#66758a;font-size:10px}
+.supplemental-form select,.supplemental-form textarea{width:100%;border:1px solid #dce3eb;border-radius:6px;padding:9px;font:12px 'DM Sans',sans-serif}
+.supplemental-form button{justify-self:start;border:0;border-radius:6px;background:#286bdb;color:#fff;padding:9px 12px;font:600 11px 'DM Sans',sans-serif}
+.supplemental-form button:disabled{opacity:.55}
+.supplemental-form [role=status],.supplemental-note{font-size:10px;color:#438060}

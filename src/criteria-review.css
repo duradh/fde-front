@@ -1,0 +1,18 @@
+.criteria-review{margin:14px;padding:16px;border:1px solid #dce6f2;border-radius:12px;background:#f8fafd;color:#26364c}
+.recommend{display:none!important}
+.criteria-no-decision{margin:0 0 10px;padding:8px 10px;border-radius:7px;background:#edf3fc;color:#4f6380;font-size:10px;line-height:1.5}
+.criteria-review-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.criteria-review-heading h3{margin:0;font-size:14px}.criteria-review-heading p{margin:5px 0 0;color:#6a778a;font-size:11px;line-height:1.5}
+.criteria-review-heading>button,.criteria-edit-form button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:7px;background:#286bdb;color:#fff;padding:9px 11px;font:600 11px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.criteria-review-heading>button:disabled{opacity:.55;cursor:wait}
+.criteria-review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.criteria-review-item{min-width:0;padding:12px;border:1px solid #e3e9f0;border-radius:9px;background:#fff}
+.criteria-review-title{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:12px}.criteria-status{flex:none;padding:4px 7px;border-radius:20px;background:#fff3d8;color:#80580c;font-size:10px;font-weight:700}.criteria-status.met{background:#e7f5ed;color:#247348}.criteria-status.not_met{background:#fdebea;color:#a23c37}
+.criteria-source{display:block;margin-top:5px;color:#718096;font-size:10px}
+.criteria-review-item blockquote{margin:9px 0;padding:8px 10px;border-left:3px solid #75a0e6;background:#f4f7fc;color:#33455e;font-size:11px;line-height:1.5}
+.criteria-explanation{margin:8px 0;color:#526176;font-size:11px;line-height:1.5}.criteria-citation,.criteria-edit-by,.criteria-original{display:block;margin-top:5px;color:#62748b;font-size:10px}.criteria-original{color:#866018}
+.criteria-edit-button{margin-top:9px;border:1px solid #d5deeb;border-radius:6px;background:#fff;color:#315d91;padding:6px 9px;font:600 10px 'DM Sans',sans-serif;cursor:pointer}.criteria-edit-form{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #edf0f4}.criteria-edit-form label{display:grid;gap:4px;color:#5b687b;font-size:10px}.criteria-edit-form select{box-sizing:border-box;width:100%;border:1px solid #dbe2eb;border-radius:6px;padding:7px;background:#fff;color:#25344a;font:11px 'DM Sans',sans-serif}.criteria-edit-actions{display:flex;gap:7px}.criteria-edit-form button{justify-self:start;padding:7px 10px}.criteria-edit-form .criteria-cancel-edit{border:1px solid #d7dfe8;background:#fff;color:#526176}
+.criteria-policy-sources{margin-top:11px;border-top:1px solid #e2e8f0;padding-top:9px}.criteria-policy-sources summary{cursor:pointer;color:#3c5f91;font-size:11px;font-weight:700}.criteria-policy-sources article{margin-top:8px;padding:9px;border-radius:7px;background:#fff}.criteria-policy-sources article b,.criteria-policy-sources article small{display:block}.criteria-policy-sources article small{margin-top:3px;color:#78869a;font-size:10px}.criteria-policy-sources article p{margin:6px 0 0;color:#58677c;font-size:10px;line-height:1.5}
+.criteria-review-error,.criteria-review-status,.criteria-review-locked{display:flex;align-items:center;gap:6px;margin:9px 0 0;font-size:11px}.criteria-review-error{color:#a23c37}.criteria-review-status{color:#38734c}.criteria-review-locked{color:#78869a}
+body[data-viewer-role="nurse_reviewer"] .decision-actions,body[data-viewer-role="nurse_reviewer"] .decision-comment{display:none!important}
+@media(max-width:650px){.criteria-review-heading{display:grid}.criteria-review-heading>button{justify-self:start}.criteria-review-list{grid-template-columns:1fr}}

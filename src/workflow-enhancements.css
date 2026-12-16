@@ -1,0 +1,13 @@
+.workflow-inline{margin:14px 0;padding:14px;background:#fbfcfe}
+.workflow-inline .workflow-heading{align-items:flex-start}
+.workflow-inline .workflow-heading h2{font-size:14px}
+.workflow-inline .workflow-heading p{max-width:300px}
+.workflow-inline .workflow-meta{flex-wrap:wrap;margin-top:10px}
+.workflow-inline .workflow-steps{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:12px 0;padding:0 0 0 2px}
+.workflow-inline .workflow-steps li{position:relative;min-height:39px;display:flex;flex-direction:row;align-items:flex-start;gap:10px;text-align:left;font-size:11px}
+.workflow-inline .workflow-steps li:before{display:block;position:absolute;left:12px;right:auto;top:25px;width:2px;height:calc(100% - 11px);background:#e4e9ef}
+.workflow-inline .workflow-steps li.complete:before,.workflow-inline .workflow-steps li.current:before{background:#67b493}
+.workflow-inline .workflow-dot{flex:none;width:25px;height:25px}
+.workflow-inline .workflow-events{padding-top:10px}
+.workflow-inline .workflow-events article{padding-left:2px}
+@media(max-width:700px){.global-search{width:min(100%,340px)}.workflow-inline .workflow-heading{flex-direction:column}}
