@@ -23,24 +23,63 @@ const apiFetch = (url, options = {}) => fetch(url, {
 });
 
 function Login({ onLogin }) {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
   const [demoUsers, setDemoUsers] = useState([]);
-  const [demoRole, setDemoRole] = useState('nurse_reviewer');
+  const [demoRole, setDemoRole] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  useEffect(()=>{apiFetch(`${API}/auth/demo-users`).then(r=>r.json()).then(data=>setDemoUsers(data.enabled?data.users:[])).catch(()=>setDemoUsers([]));},[]);
-  async function submit(event) {
-    event.preventDefault(); setBusy(true); setError('');
+  const [loadingRoles, setLoadingRoles] = useState(true);
+  useEffect(() => {
+    let active = true;
+    apiFetch(`${API}/auth/demo-users`)
+      .then(async response => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Could not load demo roles.');
+        if (!data.enabled || !data.users?.length) throw new Error('Demo sign-in is not enabled on the backend.');
+        if (active) {
+          setDemoUsers(data.users);
+          setDemoRole(current => data.users.some(user => user.role === current) ? current : data.users[0].role);
+        }
+      })
+      .catch(err => { if (active) setError(err.message); })
+      .finally(() => { if (active) setLoadingRoles(false); });
+    return () => { active = false; };
+  }, []);
+  async function demoSignIn(event) {
+    event.preventDefault();
+    setBusy(true);
+    setError('');
     try {
-      const response = await apiFetch(`${API}/auth/token`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ username, password }) });
+      const response = await apiFetch(`${API}/auth/demo-token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: demoRole }),
+      });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.detail || 'Sign in failed');
+      if (!response.ok) throw new Error(data.detail || 'Demo sign-in failed.');
       onLogin(data.access_token);
-    } catch (err) { setError(err.message); } finally { setBusy(false); }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
   }
-  async function demoSignIn(role=demoRole){setBusy(true);setError('');try{const response=await apiFetch(`${API}/auth/demo-token`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role})});const data=await response.json();if(!response.ok)throw new Error(data.detail||'Demo sign in failed');onLogin(data.access_token);}catch(err){setError(err.message);}finally{setBusy(false);}}
-  return <main className="login-wrap"><form className="login-card" onSubmit={submit}><div className="brand"><div className="logo"><Activity/></div><div><b>CareFlow</b><small>PRIOR AUTHORIZATION</small></div></div><h1>Sign in</h1><p>Use the account provided by your administrator.</p>{error && <div className="error">{error}</div>}<label>Username<input autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required/></label><label>Password<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button disabled={busy}>{busy?'Signing in…':'Sign in'}</button>{demoUsers.length>0&&<div className="demo-login"><small>DEMO MODE · synthetic records only</small><label>Choose a demo role<select value={demoRole} onChange={e=>setDemoRole(e.target.value)}>{demoUsers.map(item=><option key={item.role} value={item.role}>{item.label}</option>)}</select></label><button type="button" className="demo-button" disabled={busy} onClick={()=>demoSignIn()}>Continue as demo user</button>{demoUsers.some(item=>item.role==='administrator')&&<button type="button" className="demo-button admin-quick-login" disabled={busy} onClick={()=>demoSignIn('administrator')}>{busy?'Signing in…':'Quick login as Administrator'}</button>}</div>}</form></main>;
+  return <main className="login-wrap"><form className="login-card" onSubmit={demoSignIn}>
+    <div className="brand"><div className="logo"><Activity/></div><div><b>CareFlow</b><small>PRIOR AUTHORIZATION</small></div></div>
+    <h1>Choose a role</h1>
+    <p>Select a demo role to continue.</p>
+    {error && <div className="error" role="alert">{error}</div>}
+    <div className="demo-login">
+      <small>DEMO MODE · SYNTHETIC RECORDS ONLY</small>
+      <label htmlFor="demo-role">Sign in as
+        <select id="demo-role" value={demoRole} onChange={event => setDemoRole(event.target.value)} disabled={loadingRoles || !demoUsers.length}>
+          {demoUsers.map(item => <option key={item.role} value={item.role}>{item.label}</option>)}
+        </select>
+      </label>
+      <button type="submit" className="demo-button" disabled={loadingRoles || busy || !demoUsers.length}>
+        {loadingRoles ? 'Loading roles…' : busy ? 'Signing in…' : 'Continue to demo'}
+      </button>
+    </div>
+  </form></main>;
 }
 
 export default function App() {
