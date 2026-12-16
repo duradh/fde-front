@@ -64,6 +64,7 @@ function Login({ onLogin }) {
     }
   }
   return <main className="login-wrap"><form className="login-card" onSubmit={demoSignIn}>
+    <a className="dashboard-link" href="/dashboard">View public dashboard</a>
     <div className="brand"><div className="logo"><Activity/></div><div><b>CareFlow</b><small>PRIOR AUTHORIZATION</small></div></div>
     <h1>Choose a role</h1>
     <p>Select a demo role to continue.</p>
