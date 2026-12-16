@@ -2,30 +2,50 @@
   .app .sidebar{
     position:sticky;
     top:0;
-    z-index:20;
-    flex-wrap:nowrap;
-    gap:8px;
-    padding:8px 12px;
+    z-index:30;
+    width:100%;
+    min-height:unset;
+    flex-direction:row;
+    align-items:center;
+    padding:10px 16px;
     box-shadow:0 3px 12px #17223b15;
   }
-  .app .sidebar .brand{gap:7px}
-  .app .sidebar .brand b{font-size:14px}
-  .app .sidebar .brand small{font-size:8px}
+  .app .sidebar .brand{gap:9px;padding:0}
+  .app .sidebar .brand b{font-size:16px}
+  .app .sidebar .brand small{display:none}
   .app .workspace-nav{
-    max-width:calc(100vw - 140px);
-    margin:0 0 0 auto;
-    overflow-x:auto;
-    scrollbar-width:none;
+    position:fixed;
+    right:0;
+    bottom:0;
+    left:0;
+    z-index:35;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:4px;
+    width:100%;
+    max-width:none;
+    margin:0;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    border-top:1px solid #ffffff1a;
+    background:#101c30;
+    box-shadow:0 -4px 16px #17223b20;
   }
   .app .workspace-nav::-webkit-scrollbar,.case-filters::-webkit-scrollbar{display:none}
   .app .workspace-nav button{
-    flex:none;
-    min-height:42px;
-    padding:8px 9px;
-    font-size:10px;
-    white-space:nowrap;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:4px;
+    width:100%;
+    min-height:54px;
+    padding:6px 4px;
+    border-radius:9px;
+    font-size:11px;
+    white-space:normal;
   }
-  .app>main{padding:16px 14px 28px}
+  .app .workspace-nav button svg{width:19px;height:19px}
+  .app .workspace-nav button span{display:none}
+  .app>main{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
   .app>main>header{
     align-items:flex-start;
     flex-wrap:wrap;
@@ -86,5 +106,19 @@
   .criterion .row{align-items:flex-start;gap:8px}
   .criterion .row>b{min-width:0}
   .criterion .row>.badge{flex:none}
-  .copilot-chat{max-height:70vh;max-height:70svh}
+  .copilot-chat{
+    height:min(680px,calc(100svh - 150px));
+    min-height:420px;
+    max-height:none;
+  }
+  .copilot-chat .criteria-review{
+    max-height:190px;
+    min-height:0;
+    flex:0 1 auto;
+    overflow-y:auto;
+    margin:8px 10px;
+    padding:10px;
+  }
+  .copilot-thread{flex:1 1 0;min-height:80px}
+  .copilot-composer{flex:none}
 }
