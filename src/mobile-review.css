@@ -1,3 +1,31 @@
+.brand-home{
+  border:0;
+  background:transparent;
+  color:inherit;
+  text-align:left;
+  font:inherit;
+  cursor:pointer;
+}
+.brand-home:focus-visible,.requester-home:focus-visible{
+  outline:3px solid #78a4e3;
+  outline-offset:3px;
+}
+.requester-home{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0 0 14px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#263247;
+  text-align:left;
+  font:inherit;
+  cursor:pointer;
+}
+.requester-home .logo{flex:none;color:#fff}
+.requester-home b{font:700 16px Manrope}
+
 @media(max-width:700px){
   .app .sidebar{
     position:sticky;
@@ -46,6 +74,49 @@
   .app .workspace-nav button svg{width:19px;height:19px}
   .app .workspace-nav button span{display:none}
   .app>main{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
+  .requester-wrap>header{
+    flex-direction:column;
+    align-items:stretch;
+    gap:14px;
+  }
+  .requester-wrap>header>div:first-child{width:100%;min-width:0}
+  .requester-wrap>header .actions{
+    display:flex;
+    align-items:stretch;
+    justify-content:space-between;
+    width:100%;
+    min-width:0;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .requester-wrap .provider-tabs{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    flex:1;
+    min-width:0;
+    gap:4px;
+    padding:4px;
+  }
+  .requester-wrap .provider-tabs[aria-label="Intake workspace"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .requester-wrap .provider-tabs button{
+    min-width:0;
+    min-height:44px;
+    padding:6px 3px;
+    font-size:11px;
+    line-height:1.2;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .requester-wrap .provider-alert-count{min-width:16px;height:16px;font-size:10px}
+  .requester-wrap>header .actions>button{
+    width:auto;
+    min-height:44px;
+    padding:10px 12px;
+    flex:none;
+    white-space:nowrap;
+  }
+  .requester-wrap .upload-form label{width:100%;min-width:0}
+  .requester-wrap .upload-form input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
   .app>main>header{
     align-items:flex-start;
     flex-wrap:wrap;
