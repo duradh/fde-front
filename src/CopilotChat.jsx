@@ -75,7 +75,7 @@ export default function CopilotChat({request,caseData}) {
   const [error,setError]=useState('');
   const [copied,setCopied]=useState('');
   const bottomRef=useRef(null);
-  useEffect(()=>{bottomRef.current?.scrollIntoView({behavior:'smooth',block:'end'});},[messages,busy]);
+  useEffect(()=>{const thread=bottomRef.current?.parentElement;if(thread)thread.scrollTo({top:thread.scrollHeight,behavior:'smooth'});},[messages,busy]);
 
   async function send(value=input) {
     const question=value.trim();
