@@ -7,6 +7,7 @@ import GlobalSearchPage from './GlobalSearchPage';
 import GatewayDashboard from './GatewayDashboard';
 import RagEvaluationDashboard from './RagEvaluationDashboard';
 import CopilotChat from './CopilotChat';
+import RoiCalculator from './RoiCalculator';
 import { CaseFieldProvenance, FieldProvenance, SupplementalInformationForm, WorkflowMetrics } from './WorkflowMetrics';
 import './workflow.css';
 import './workflow-enhancements.css';
@@ -240,8 +241,39 @@ function PublicDashboard({request}) {
 
 function AdminPanel({request,user,onLogout,onMetrics}) {
   const [users,setUsers]=useState([]); const [error,setError]=useState(''); const [form,setForm]=useState({username:'',password:'',role:'nurse_reviewer',provider_npi:''});
+  const [showRoi,setShowRoi]=useState(false);
   const reload=useCallback(()=>request('/admin/users').then(setUsers).catch(e=>setError(e.message)),[request]); useEffect(()=>{reload();},[reload]);
   async function create(event){event.preventDefault();try{await request('/admin/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...form,provider_npi:form.role==='provider'?form.provider_npi:null})});setForm({username:'',password:'',role:'nurse_reviewer',provider_npi:''});reload();}catch(e){setError(e.message);}}
   async function toggle(row){try{await request(`/admin/users/${row.user_id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({is_active:!row.is_active})});reload();}catch(e){setError(e.message);}}
-  return <main className="admin-wrap"><header><div><h1>Account administration</h1><p>Signed in as {user.username}</p></div><div className="actions"><button onClick={onMetrics}>Performance & quality</button><button onClick={onLogout}>Sign out</button></div></header>{error&&<div className="error">{error}</div>}<section className="admin-card"><h2>Create account</h2><form className="admin-form" onSubmit={create}><label>Username<input minLength="3" value={form.username} onChange={e=>setForm({...form,username:e.target.value})} required/></label><label>Temporary password (12+ characters)<input minLength="12" type="password" value={form.password} onChange={e=>setForm({...form,password:e.target.value})} required/></label><label>Role<select value={form.role} onChange={e=>setForm({...form,role:e.target.value})}>{['intake_coordinator','nurse_reviewer','physician_reviewer','provider','administrator'].map(role=><option key={role}>{role}</option>)}</select></label>{form.role==='provider'&&<label>Provider NPI<input minLength="10" maxLength="10" value={form.provider_npi} onChange={e=>setForm({...form,provider_npi:e.target.value})} required/></label>}<button>Create account</button></form></section><section className="admin-card"><h2>Accounts</h2>{users.map(row=><div className="admin-user" key={row.user_id}><span><b>{row.username}</b><small>{row.role.replaceAll('_',' ')}{row.provider_npi?` · NPI ${row.provider_npi}`:''}</small></span><span>{row.is_active?'Active':'Inactive'}</span>{row.user_id!==user.user_id&&<button onClick={()=>toggle(row)}>{row.is_active?'Deactivate':'Activate'}</button>}</div>)}</section></main>;
+  return <main className="admin-wrap admin-panel">
+    <header>
+      <div><h1>{showRoi?'ROI scenario calculator':'Account administration'}</h1><p>Signed in as {user.username}</p></div>
+      <div className="actions">
+        <button onClick={onMetrics}>Performance &amp; quality</button>
+        <button onClick={()=>setShowRoi(value=>!value)}>{showRoi?'Back to accounts':'ROI calculator'}</button>
+        <button onClick={onLogout}>Sign out</button>
+      </div>
+    </header>
+    {showRoi?<RoiCalculator/>:<>
+      {error&&<div className="error">{error}</div>}
+      <section className="admin-card">
+        <h2>Create account</h2>
+        <form className="admin-form" onSubmit={create}>
+          <label>Username<input minLength="3" value={form.username} onChange={e=>setForm({...form,username:e.target.value})} required/></label>
+          <label>Temporary password (12+ characters)<input minLength="12" type="password" value={form.password} onChange={e=>setForm({...form,password:e.target.value})} required/></label>
+          <label>Role<select value={form.role} onChange={e=>setForm({...form,role:e.target.value})}>{['intake_coordinator','nurse_reviewer','physician_reviewer','provider','administrator'].map(role=><option key={role}>{role}</option>)}</select></label>
+          {form.role==='provider'&&<label>Provider NPI<input minLength="10" maxLength="10" value={form.provider_npi} onChange={e=>setForm({...form,provider_npi:e.target.value})} required/></label>}
+          <button>Create account</button>
+        </form>
+      </section>
+      <section className="admin-card">
+        <h2>Accounts</h2>
+        {users.map(row=><div className="admin-user" key={row.user_id}>
+          <span><b>{row.username}</b><small>{row.role.replaceAll('_',' ')}{row.provider_npi?` · NPI ${row.provider_npi}`:''}</small></span>
+          <span>{row.is_active?'Active':'Inactive'}</span>
+          {row.user_id!==user.user_id&&<button onClick={()=>toggle(row)}>{row.is_active?'Deactivate':'Activate'}</button>}
+        </div>)}
+      </section>
+    </>}
+  </main>;
 }

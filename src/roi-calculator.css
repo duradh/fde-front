@@ -1,0 +1,35 @@
+.roi-calculator{color:#edf4fb}
+.roi-grid{display:grid;grid-template-columns:minmax(300px,.88fr) minmax(0,1.45fr);align-items:start;gap:18px}
+.roi-card{min-width:0;padding:22px;border:1px solid #293d54;border-radius:16px;background:linear-gradient(145deg,#142438,#101c2b);box-shadow:0 12px 30px #17223b12}
+.roi-card h2{margin:0 0 5px;color:#edf4fb;font:700 21px Manrope}
+.roi-hint{margin:0 0 18px;color:#a6b6c8;font-size:12px;line-height:1.5}
+.roi-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.roi-field{display:flex;min-width:0;flex-direction:column;gap:5px}
+.roi-field label{color:#c5d2e0;font-size:12px;font-weight:650}
+.roi-field input{width:100%;min-width:0;padding:10px 11px;border:1px solid #40536b;border-radius:8px;background:#091320;color:#edf4fb;font:inherit}
+.roi-field input:focus{border-color:#63dfcb;outline:2px solid #63dfcb77}
+.roi-field span{color:#8293a8;font-size:10px;line-height:1.4}
+.roi-assumptions{margin-top:15px;padding:13px;border-radius:10px;background:#091320;color:#a6b6c8;font-size:11px;line-height:1.5}
+.roi-assumptions b{color:#edf4fb}
+.roi-actions{display:flex;gap:10px;margin-top:18px}
+.roi-actions button{padding:9px 13px;border:1px solid #3a5872;border-radius:9px;background:#14283b;color:#edf4fb;font:inherit;cursor:pointer}
+.roi-actions button:hover{border-color:#63dfcb;color:#63dfcb}
+.roi-results-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.roi-results-head .roi-hint{margin:0}
+.roi-status{flex:none;padding:6px 10px;border:1px solid #725c35;border-radius:99px;color:#f4c77a;font-size:11px;white-space:nowrap}
+.roi-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.roi-metric{min-width:0;padding:13px;border:1px solid #293d54;border-radius:12px;background:#0b1624}
+.roi-label{color:#a6b6c8;font-size:10px;letter-spacing:.03em}
+.roi-metric output{display:block;margin:8px 0 4px;color:#63dfcb;font-size:clamp(22px,2.4vw,34px);font-weight:850;letter-spacing:-.04em;line-height:1.2;overflow-wrap:anywhere}
+.roi-detail{color:#91a2b6;font-size:10px;line-height:1.4}
+.roi-scenario{margin-top:18px}
+.roi-scenario h3{margin:0 0 5px;color:#edf4fb;font:700 17px Manrope}
+.roi-scenario .roi-hint{margin-bottom:10px}
+.roi-table-wrap{overflow-x:auto}
+.roi-scenario table{width:100%;border-collapse:collapse;font-size:11px}
+.roi-scenario th,.roi-scenario td{padding:9px 7px;border-bottom:1px solid #293d54;text-align:left}
+.roi-scenario th{color:#63dfcb;font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+.roi-scenario td:not(:first-child),.roi-scenario th:not(:first-child){text-align:right}
+@media(max-width:900px){.roi-grid{grid-template-columns:1fr}.roi-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.roi-card{padding:16px}.roi-fields,.roi-metrics{grid-template-columns:1fr}.roi-results-head{display:block}.roi-status{display:inline-block;margin-top:8px}.roi-scenario table{min-width:540px}}
+@media(max-width:650px){.admin-panel>header{align-items:flex-start;flex-wrap:wrap;gap:12px}.admin-panel>header>div:first-child{width:100%;min-width:0}.admin-panel>header>.actions{width:100%;min-width:0;flex-wrap:wrap;gap:8px}.admin-panel>header .actions>button{width:auto;min-height:44px;padding:10px 12px}}
